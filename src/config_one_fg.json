@@ -1,0 +1,42 @@
+{
+  "fgName": "Ops",
+  "fgCode": "OPS",
+
+  "masterFile": "/workspaces/create_fg_mstr/Mstr/SR_MSTR_08202025_1432.xlsx",
+
+  "fgFile": "/workspaces/create_fg_mstr/Mstr/Cons/Ops/SR_Ops_08202025_1432.xlsx",
+
+  "outputDir": "/workspaces/create_fg_mstr/UpdMstr/Ops",
+
+  "timestamp_tz": "America/New_York",
+
+  "sheets": {
+    "Security": {
+      "update_columns": ["Include In Updates", "Update Value"],
+      "preserve_snapshot_column": {
+        "source": "Include In Updates",
+        "dest": "Include In Updates JM"
+      }
+    },
+    "Functions": {
+      "update_columns": ["Include In Updates", "Security Level"],
+      "preserve_snapshot_column": {
+        "source": "Include In Updates",
+        "dest": "Include In Updates JM"
+      }
+    },
+    "Auth_Pts": {
+      "update_columns": ["Include In Updates", "Security Level"],
+      "preserve_snapshot_column": {
+        "source": "Include In Updates",
+        "dest": "Include In Updates JM"
+      }
+    }
+  },
+
+  "notes": [
+    "Exact header matching only. No wildcards or suffixes.",
+    "All other identifier/descriptor columns remain untouched.",
+    "Before updating, copy the master’s 'Include In Updates' into 'Include In Updates JM' on each sheet."
+  ]
+}

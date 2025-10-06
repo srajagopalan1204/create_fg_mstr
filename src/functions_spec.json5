@@ -1,0 +1,37 @@
+{
+  // Sheet names
+  sheet_master: "Functions",
+  sheet_fg: "Comp_Functions",
+
+  // Key mapping (FG → Master)
+  keys_master: ["Parent Menu", "Function Name"],
+  keys_fg: ["Parent Menu_Mstr", "Function Name"],
+
+  // Suffix-based column templates
+  include_col_template: "Include In Updates_<SUFFIX>",
+  level_col_template:   "Security Level_<SUFFIX>",
+
+  // Output headers (PLAIN)
+  include_out_header: "Include In Updates",
+  level_out_header:   "Security Level",
+
+  // Final output column order (as requested)
+  output_order: [
+    "SYS ONLY","AR","AP","GL","SLS","Pco","PRC","OPS","MGMT","SYS",
+    "Include In Updates",
+    "Function Name","Minimum Security Level","Parent Menu","Button Position","Created Date","Subs",
+    "Function Security","Record Type","Window Title",
+    "Security Level",
+    "JM_Lvl_num",
+    "JM_Include_In_Update",
+    "SubLevel1","SubLevel2","SubLevel3","SubLevel4","SubLevel5",
+    "SubLevel6","SubLevel7","SubLevel8","SubLevel9",
+    "uniq_key"
+  ],
+
+  // Copy JM fields from Master as-is
+  jm_from_master: {
+    "JM_Lvl_num": "JM_Lvl_num",
+    "JM_Include_In_Update": "Include In Update"  // Or "Include_In_Update" if that's in master
+  }
+}

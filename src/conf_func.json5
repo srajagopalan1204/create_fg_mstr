@@ -1,0 +1,7 @@
+{
+  // Suffix used to extract columns from Comp_Functions
+  suffix: "SUP_USR_0509_1654",
+
+  // Master workbook path
+  master: "/workspaces/create_fg_mstr/Mstr/SR_MSTR_08202025_1432.xlsx"
+}

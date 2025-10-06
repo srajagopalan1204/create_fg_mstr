@@ -1,0 +1,96 @@
+{
+  // === FG-Specific NUP Configuration ===
+  Ops: {
+    fg_code: "Ops",
+
+    // ---- Input file paths ----
+    master_path: "/workspaces/create_fg_mstr/Mstr/SR_MSTR_08202025_1432.xlsx",
+    consolidated_path: "/workspaces/create_fg_mstr/Mstr/Cons/Ops/OPS_Consolidated_090525_1710.xlsx",
+
+    // ---- Suffix to match in consolidated columns ----
+    suffix: "SUP_USR_0509_1654",
+
+    // ---- Areas to process ----
+    areas: {
+
+      // === FUNCTIONS AREA ===
+      Functions: {
+        sheet_master: "Functions",
+        sheet_consolidated: "Comp_Functions",
+
+        // Key matching (same name = use as-is, or map as shown)
+        key_map: {
+          "Parent Menu": "Parent Menu_Mstr",
+          "Function Name": "Function Name"
+        },
+
+        exclude_master_cols: [
+          "Include In Updates", "Include In Update", "Security Level"
+        ],
+
+        overlay_columns: [
+          "Include In Updates_{{suffix}}",
+          "Security Level_{{suffix}}"
+        ],
+
+        unsuffixed_copies: {
+          "Include In Updates": "Include In Updates_{{suffix}}",
+          "Security Level": "Security Level_{{suffix}}"
+        }
+      },
+
+      // === AUTH_PTS AREA ===
+      Auth_Pts: {
+        sheet_master: "Auth_Pts",
+        sheet_consolidated: "Comp_Auth_Pts",
+
+        key_map: {
+          "Function": "Function",
+          "Key 1": "Key 1",
+          "Key 2": "Key 2",
+          "Mode": "Mode"
+        },
+
+        exclude_master_cols: [
+          "Include In Updates", "Security Level"
+        ],
+
+        overlay_columns: [
+          "Include In Updates_{{suffix}}",
+          "Security Level_{{suffix}}"
+        ],
+
+        unsuffixed_copies: {
+          "Include In Updates": "Include In Updates_{{suffix}}",
+          "Security Level": "Security Level_{{suffix}}"
+        }
+      },
+
+      // === SECURITY AREA ===
+      Security: {
+        sheet_master: "Security",
+        sheet_consolidated: "Comp_Security",
+
+        key_map: {
+          "Table Name": "Table Name",
+          "Column Name": "Column Name"
+        },
+
+        exclude_master_cols: [
+          "Include In Updates", "Update Value"
+        ],
+
+        overlay_columns: [
+          "Include In Updates_{{suffix}}",
+          "Update Value_{{suffix}}"
+        ],
+
+        unsuffixed_copies: {
+          "Include In Updates": "Include In Updates_{{suffix}}",
+          "Update Value": "Update Value_{{suffix}}"
+        }
+      }
+
+    }
+  }
+}

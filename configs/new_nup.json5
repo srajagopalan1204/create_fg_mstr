@@ -1,0 +1,118 @@
+{
+  // ==== FG-Specific NUP Configuration (multiple FGs) ====
+
+  Ops: {
+    fg_code: "Ops",
+
+    master_path: "/workspaces/create_fg_mstr/Mstr/SR_MSTR_08202025_1432.xlsx",
+    consolidated_path: "/workspaces/create_fg_mstr/Mstr/Cons/Ops/OPS_Consolidated_090525_1710.xlsx",
+
+    suffix: "SUP_USR_0509_1654",
+
+    areas: {
+      Functions: {
+        sheet_master: "Functions",
+        sheet_consolidated: "Comp_Functions",
+        key_map: { "Parent Menu": "Parent Menu_Mstr", "Function Name": "Function Name" },
+        exclude_master_cols: ["Include In Updates", "Include In Update", "Security Level"],
+        overlay_columns: ["Include In Updates_{{suffix}}", "Security Level_{{suffix}}"],
+        unsuffixed_copies: { "Include In Updates": "Include In Updates_{{suffix}}", "Security Level": "Security Level_{{suffix}}" }
+      },
+      Auth_Pts: {
+        sheet_master: "Auth_Pts",
+        sheet_consolidated: "Comp_Auth_Pts",
+        key_map: { "Function": "Function", "Key 1": "Key 1", "Key 2": "Key 2", "Mode": "Mode" },
+        exclude_master_cols: ["Include In Updates", "Security Level"],
+        overlay_columns: ["Include In Updates_{{suffix}}", "Security Level_{{suffix}}"],
+        unsuffixed_copies: { "Include In Updates": "Include In Updates_{{suffix}}", "Security Level": "Security Level_{{suffix}}" }
+      },
+      Security: {
+        sheet_master: "Security",
+        sheet_consolidated: "Comp_Security",
+        key_map: { "Table Name": "Table Name", "Column Name": "Column Name" },
+        exclude_master_cols: ["Include In Updates", "Update Value"],
+        overlay_columns: ["Include In Updates_{{suffix}}", "Update Value_{{suffix}}"],
+        unsuffixed_copies: { "Include In Updates": "Include In Updates_{{suffix}}", "Update Value": "Update Value_{{suffix}}" }
+      }
+    }
+  },
+
+  // ===== Inventory Control (IC) =====
+  IC: {
+    fg_code: "IC",
+
+    master_path: "/workspaces/create_fg_mstr/Mstr/SR_MSTR_08202025_1432.xlsx",
+    // TODO: set to the real file for IC
+    consolidated_path: "/workspaces/create_fg_mstr/Mstr/Cons/IC/IC_Consolidated_YYYYMMDD_HHMM.xlsx",
+
+    suffix: "SUP_USR_0509_1654",
+
+    areas: {
+      Functions: {
+        sheet_master: "Functions",
+        sheet_consolidated: "Comp_Functions",
+        key_map: { "Parent Menu": "Parent Menu_Mstr", "Function Name": "Function Name" },
+        exclude_master_cols: ["Include In Updates", "Include In Update", "Security Level"],
+        overlay_columns: ["Include In Updates_{{suffix}}", "Security Level_{{suffix}}"],
+        unsuffixed_copies: { "Include In Updates": "Include In Updates_{{suffix}}", "Security Level": "Security Level_{{suffix}}" }
+      },
+      Auth_Pts: {
+        sheet_master: "Auth_Pts",
+        sheet_consolidated: "Comp_Auth_Pts",
+        key_map: { "Function": "Function", "Key 1": "Key 1", "Key 2": "Key 2", "Mode": "Mode" },
+        exclude_master_cols: ["Include In Updates", "Security Level"],
+        overlay_columns: ["Include In Updates_{{suffix}}", "Security Level_{{suffix}}"],
+        unsuffixed_copies: { "Include In Updates": "Include In Updates_{{suffix}}", "Security Level": "Security Level_{{suffix}}" }
+      },
+      Security: {
+        sheet_master: "Security",
+        sheet_consolidated: "Comp_Security",
+        key_map: { "Table Name": "Table Name", "Column Name": "Column Name" },
+        exclude_master_cols: ["Include In Updates", "Update Value"],
+        overlay_columns: ["Include In Updates_{{suffix}}", "Update Value_{{suffix}}"],
+        unsuffixed_copies: { "Include In Updates": "Include In Updates_{{suffix}}", "Update Value": "Update Value_{{suffix}}" }
+      }
+    }
+  },
+
+  // ===== Warehouse (WH) =====
+  WH: {
+    fg_code: "WH",
+
+    master_path: "/workspaces/create_fg_mstr/Mstr/SR_MSTR_08202025_1432.xlsx",
+    // TODO: set to the real file for WH
+    consolidated_path: "/workspaces/create_fg_mstr/Mstr/Cons/WH/WH_Consolidated_YYYYMMDD_HHMM.xlsx",
+
+    suffix: "SUP_USR_0509_1654",
+
+    areas: {
+      Functions: {
+        sheet_master: "Functions",
+        sheet_consolidated: "Comp_Functions",
+        key_map: { "Parent Menu": "Parent Menu_Mstr", "Function Name": "Function Name" },
+        exclude_master_cols: ["Include In Updates", "Include In Update", "Security Level"],
+        overlay_columns: ["Include In Updates_{{suffix}}", "Security Level_{{suffix}}"],
+        unsuffixed_copies: { "Include In Updates": "Include In Updates_{{suffix}}", "Security Level": "Security Level_{{suffix}}" }
+      },
+      Auth_Pts: {
+        sheet_master: "Auth_Pts",
+        sheet_consolidated: "Comp_Auth_Pts",
+        key_map: { "Function": "Function", "Key 1": "Key 1", "Key 2": "Key 2", "Mode": "Mode" },
+        exclude_master_cols: ["Include In Updates", "Security Level"],
+        overlay_columns: ["Include In Updates_{{suffix}}", "Security Level_{{suffix}}"],
+        unsuffixed_copies: { "Include In Updates": "Include In Updates_{{suffix}}", "Security Level": "Security Level_{{suffix}}" }
+      },
+      Security: {
+        sheet_master: "Security",
+        sheet_consolidated: "Comp_Security",
+        key_map: { "Table Name": "Table Name", "Column Name": "Column Name" },
+        exclude_master_cols: ["Include In Updates", "Update Value"],
+        overlay_columns: ["Include In Updates_{{suffix}}", "Update Value_{{suffix}}"],
+        unsuffixed_copies: { "Include In Updates": "Include In Updates_{{suffix}}", "Update Value": "Update Value_{{suffix}}" }
+      }
+    }
+  }
+
+  // 👉 To add more FGs (e.g., PRC, SLS), duplicate one block,
+  // set fg_code, and update consolidated_path to that FG’s file.
+}

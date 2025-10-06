@@ -1,0 +1,135 @@
+{
+  // =========================
+  // Global run & paths
+  // =========================
+  timestamp_tz: "America/New_York",
+  run: { targets: ["Ops"] },
+
+  paths: {
+    masterFile: "/workspaces/create_fg_mstr/Mstr/SR_MSTR_08202025_1432.xlsx",
+    consRoot: "/workspaces/create_fg_mstr/Mstr/Cons",
+    outRoot: "/workspaces/create_fg_mstr/UpdMstr"
+  },
+
+  // =========================
+  // Update behavior & hygiene
+  // =========================
+  behavior: {
+    // Do NOT overwrite Master when FG value is blank/NaN
+    overwrite_blank: false
+  },
+
+  normalize: {
+    // Apply to ID columns on BOTH Master & FG before joining
+    trim_whitespace: true,     // strip leading/trailing spaces
+    upper_keys: true,          // uppercase key fields
+    coerce_key_dtype: "string" // coerce keys to string
+  },
+
+  // =========================
+  // Sheets & columns (exact)
+  // =========================
+  // Keys match role_comp_all.py (battle-tested)
+  sheets: {
+    Security: {
+      sheet_name: "Security",
+      fg_sheet_name: "Comp_Security",
+      id_columns: ["Company", "Security Code"],
+      update_columns: ["Include In Updates", "Update Value"],
+      preserve_snapshot_column: { source: "Include In Updates", dest: "Include In Updates JM" }
+    },
+
+    Functions: {
+      sheet_name: "Functions",
+      fg_sheet_name: "Comp_Functions",
+      id_columns: ["Company", "Function Code", "Program", "Field"],
+      update_columns: ["Include In Updates", "Security Level"],
+      preserve_snapshot_column: { source: "Include In Updates", dest: "Include In Updates JM" }
+    },
+
+    Auth_Pts: {
+      sheet_name: "Auth_Pts",
+      fg_sheet_name: "Comp_Auth_Pts",
+      id_columns: ["Company", "Authorization Point", "Table", "Field", "Action"],
+      update_columns: ["Include In Updates", "Security Level"],
+      preserve_snapshot_column: { source: "Include In Updates", dest: "Include In Updates JM" }
+    }
+  },
+
+  // =========================
+  // FG catalog (per-FG overrides)
+  // =========================
+  fgs: [
+    {
+      name: "Ops",
+      code: "OPS",
+
+      // Consolidated input used for FG updates
+      fgFile: "/workspaces/create_fg_mstr/Mstr/Cons/Ops/OPS_Consolidated_090525_1710.xlsx",
+
+      // Output folder for NUP
+      outputDir: "/workspaces/create_fg_mstr/UpdMstr/Ops",
+
+      // NUP filename pattern: <code>_NUP_MMDDYYYY_HHMM.xlsx
+      output_name_pattern: "{code}_NUP_{mmddyyyy}_{hhmm}.xlsx",
+
+      // FG-specific column suffix used in consolidated input
+      fg_update_suffix: "SUP_USR_0509_1654"
+    },
+
+    // --- Examples to enable later (set run.targets or ["ALL"]) ---
+    {
+      name: "AP",
+      code: "AP",
+      fgFile: "/workspaces/create_fg_mstr/Mstr/Cons/AP/AP_Consolidated_090525_1715.xlsx",
+      outputDir: "/workspaces/create_fg_mstr/UpdMstr/AP",
+      output_name_pattern: "{code}_NUP_{mmddyyyy}_{hhmm}.xlsx",
+      fg_update_suffix: "SUP_USR_0509_1654",
+      disabled: true
+    },
+    {
+      name: "AR",
+      code: "AR",
+      fgFile: "/workspaces/create_fg_mstr/Mstr/Cons/AR/AR_Consolidated_090525_1720.xlsx",
+      outputDir: "/workspaces/create_fg_mstr/UpdMstr/AR",
+      output_name_pattern: "{code}_NUP_{mmddyyyy}_{hhmm}.xlsx",
+      fg_update_suffix: "SUP_USR_0509_1654",
+      disabled: true
+    },
+    {
+      name: "GL",
+      code: "GL",
+      fgFile: "/workspaces/create_fg_mstr/Mstr/Cons/GL/GL_Consolidated_090525_1725.xlsx",
+      outputDir: "/workspaces/create_fg_mstr/UpdMstr/GL",
+      output_name_pattern: "{code}_NUP_{mmddyyyy}_{hhmm}.xlsx",
+      fg_update_suffix: "SUP_USR_0509_1654",
+      disabled: true
+    },
+    {
+      name: "Sales",
+      code: "SALES",
+      fgFile: "/workspaces/create_fg_mstr/Mstr/Cons/Sales/SALES_Consolidated_090525_1730.xlsx",
+      outputDir: "/workspaces/create_fg_mstr/UpdMstr/Sales",
+      output_name_pattern: "{code}_NUP_{mmddyyyy}_{hhmm}.xlsx",
+      fg_update_suffix: "SUP_USR_0509_1654",
+      disabled: true
+    },
+    {
+      name: "SYS",
+      code: "SYS",
+      fgFile: "/workspaces/create_fg_mstr/Mstr/Cons/SYS/SYS_Consolidated_090525_1735.xlsx",
+      outputDir: "/workspaces/create_fg_mstr/UpdMstr/SYS",
+      output_name_pattern: "{code}_NUP_{mmddyyyy}_{hhmm}.xlsx",
+      fg_update_suffix: "SUP_USR_0509_1654",
+      disabled: true
+    }
+  ],
+
+  notes: [
+    "Uses composite keys identical to role_comp_all.py for stable joins.",
+    "No blank overwrites; FG values must be non-blank to update Master.",
+    "Key normalization applied (trim, uppercase, string) before join.",
+    "Exact update columns only: Security={Include In Updates, Update Value}; Functions/Auth_Pts={Include In Updates, Security Level}.",
+    "Snapshot 'Include In Updates' -> 'Include In Updates JM' BEFORE updates."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  timestamp_tz: "America/New_York",
+
+  run: { targets: ["Ops"] },
+
+  paths: {
+    // Write verify output files here
+    verifyRoot: "/workspaces/create_fg_mstr/verify",
+
+    // Path to consolidated inputs (not used unless FG files are relative)
+    consRoot: "/workspaces/create_fg_mstr/Mstr/Cons"
+  },
+
+  sheets: {
+    Security: {
+      nup_sheet_name: "Security",
+      fg_sheet_name: "Comp_Security",
+      // NEW keys matching your new NUP/FG design
+      id_columns: ["Table Name", "Column Name"],
+      // Verify only these base columns (unsuffixed copies placed in NUP)
+      update_columns: ["Include In Updates", "Update Value"]
+    },
+    Functions: {
+      nup_sheet_name: "Functions",
+      fg_sheet_name: "Comp_Functions",
+      id_columns: ["Parent Menu", "Function Name"],
+      update_columns: ["Include In Updates", "Security Level"]
+    },
+    Auth_Pts: {
+      // NOTE: our NUP sheet is named 'Auth_pts' (lowercase pts)
+      nup_sheet_name: "Auth_pts",
+      fg_sheet_name: "Comp_Auth_Pts",
+      id_columns: ["Function", "Key 1", "Key 2", "Mode"],
+      update_columns: ["Include In Updates", "Security Level"]
+    }
+  },
+
+  fgs: [
+    {
+      name: "Ops",
+      code: "OPS",
+
+      // NEW: point to the NUP you just produced
+      nupFile: "/workspaces/create_fg_mstr/UpdMstr/Ops/OPS_NUP_09082025_2312.xlsx",
+
+      // Consolidated file used to drive the updates
+      fgFile: "/workspaces/create_fg_mstr/Mstr/Cons/Ops/OPS_Consolidated_090525_1710.xlsx",
+
+      // The suffix used for update columns in the FG file
+      fg_update_suffix: "SUP_USR_0509_1654"
+    }
+  ],
+
+  notes: [
+    "Verification uses the exact composite keys now in NUP (Functions: Parent Menu + Function Name; Auth_Pts: Function + Key 1 + Key 2 + Mode; Security: Table Name + Column Name).",
+    "Values in FG file are compared by mapping '*_SUP_USR_0509_1654' to base columns in NUP (Include In Updates / Security Level; Security uses Include In Updates / Update Value).",
+    "Only differences in 'update_columns' are checked/highlighted.",
+    "If a sheet (e.g., Security) is missing in either file, verifier should skip it or fail depending on your verifier’s logic."
+  ]
+}

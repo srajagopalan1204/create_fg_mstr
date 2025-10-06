@@ -1,0 +1,57 @@
+{
+  timestamp_tz: "America/New_York",
+
+  run: { targets: ["Ops"] },
+
+  paths: {
+    // Write verify output files here
+    verifyRoot: "/workspaces/create_fg_mstr/verify",
+
+    // Path to consolidated inputs (not used unless FG files are relative)
+    consRoot: "/workspaces/create_fg_mstr/Mstr/Cons"
+  },
+
+  sheets: {
+    Security: {
+      nup_sheet_name: "Security",
+      fg_sheet_name: "Comp_Security",
+      id_columns: ["Company", "Security Code"],
+      update_columns: ["Include In Updates", "Update Value"]
+    },
+    Functions: {
+      nup_sheet_name: "Functions",
+      fg_sheet_name: "Comp_Functions",
+      id_columns: ["Company", "Function Code", "Program", "Field"],
+      update_columns: ["Include In Updates", "Security Level"]
+    },
+    Auth_Pts: {
+      nup_sheet_name: "Auth_Pts",
+      fg_sheet_name: "Comp_Auth_Pts",
+      id_columns: ["Company", "Authorization Point", "Table", "Field", "Action"],
+      update_columns: ["Include In Updates", "Security Level"]
+    }
+  },
+
+  fgs: [
+    {
+      name: "Ops",
+      code: "OPS",
+
+      // Output from create_fg.py to verify
+      nupFile: "/workspaces/create_fg_mstr/UpdMstr/Ops/OPS_NUP_09082025_1201.xlsx",
+
+      // Consolidated file used to drive the updates
+      fgFile: "/workspaces/create_fg_mstr/Mstr/Cons/Ops/OPS_Consolidated_090525_1710.xlsx",
+
+      // The suffix used for update columns in the FG file
+      fg_update_suffix: "SUP_USR_0509_1654"
+    }
+  ],
+
+  notes: [
+    "Verification uses exact same composite keys as updater (Security/Functions/Auth_Pts).",
+    "Values in FG file will be mapped from *_<suffix> back to base columns.",
+    "Only differences in explicitly listed update_columns are checked and highlighted.",
+    "Output filename includes FG code, suffix, NUP timestamp, and verification run time."
+  ]
+}
